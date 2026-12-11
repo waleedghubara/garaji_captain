@@ -26,7 +26,7 @@ class DefaultFirebaseOptions {
     messagingSenderId: '514728534557',
     projectId: 'grajiapp',
     storageBucket: 'grajiapp.firebasestorage.app',
-    iosBundleId: 'com.garaji.driverapp',
+    iosBundleId: 'com.waleedghubara.garaji.driver',
   );
 
   static const FirebaseOptions android = FirebaseOptions(
