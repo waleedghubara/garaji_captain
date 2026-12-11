@@ -1,25 +1,28 @@
 workflows:
   ios-testflight-garagi-captain:
-    name: Garagi Captain iOS TestFlight
+    name: Garaji Captain iOS TestFlight
     instance_type: mac_mini_m2
     max_build_duration: 90
+
     environment:
-      flutter: stable
-      xcode: latest
-      cocoapods: default
       groups:
         - ios-signing
       vars:
         BUNDLE_ID: com.waleedghubara.garaji.driver
-        XCODE_WORKSPACE: ios/Runner.xcworkspace
+        XCODE_WORKSPACE: apps/captain/ios/Runner.xcworkspace
         XCODE_SCHEME: Runner
         GARAJI_ENV: prod
         GARAJI_APP: captain
       ios_signing:
         distribution_type: app_store
         bundle_identifier: com.waleedghubara.garaji.driver
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+
     integrations:
       app_store_connect: App Apple
+
     triggering:
       events:
         - push
@@ -27,80 +30,67 @@ workflows:
         - pattern: main
           include: true
           source: true
+      cancel_previous_builds: true
+
     scripts:
       - name: Verify required release configuration
         script: |
           set -e
-          test -n "${APP_STORE_APPLE_ID:-}" || (echo "APP_STORE_APPLE_ID is required in the app_store environment group" && exit 1)
-          test "$BUNDLE_ID" = "com.waleedghubara.garaji.driver" || (echo "Unexpected Bundle Identifier: $BUNDLE_ID" && exit 1)
-          grep -q "PRODUCT_BUNDLE_IDENTIFIER = $BUNDLE_ID;" apps/captain/ios/Runner.xcodeproj/project.pbxproj || (echo "Xcode project Bundle Identifier does not match $BUNDLE_ID" && exit 1)
-          /usr/libexec/PlistBuddy -c "Print :BUNDLE_ID" apps/captain/ios/Runner/GoogleService-Info.plist | grep -qx "$BUNDLE_ID" || (echo "Firebase iOS config must be regenerated for $BUNDLE_ID before release" && exit 1)
-          grep -q "iosBundleId: '$BUNDLE_ID'" apps/captain/lib/firebase_options.dart || (echo "Firebase iOS options must be regenerated for $BUNDLE_ID before release" && exit 1)
+
+          test -n "${BUNDLE_ID:-}" || {
+            echo "ERROR: BUNDLE_ID is not configured."
+            exit 1
+          }
+
+          test "$BUNDLE_ID" = "com.waleedghubara.garaji.driver" || {
+            echo "ERROR: Unexpected Bundle Identifier: $BUNDLE_ID"
+            exit 1
+          }
+
+          test -f apps/captain/ios/Runner.xcodeproj/project.pbxproj || {
+            echo "ERROR: iOS Xcode project was not found."
+            exit 1
+          }
+
+          grep -q "PRODUCT_BUNDLE_IDENTIFIER = $BUNDLE_ID;" \
+            apps/captain/ios/Runner.xcodeproj/project.pbxproj || {
+              echo "ERROR: Xcode project Bundle Identifier does not match $BUNDLE_ID"
+              exit 1
+            }
+
+          test -f apps/captain/ios/Runner/GoogleService-Info.plist || {
+            echo "ERROR: Firebase GoogleService-Info.plist is missing."
+            exit 1
+          }
+
+          /usr/libexec/PlistBuddy \
+            -c "Print :BUNDLE_ID" \
+            apps/captain/ios/Runner/GoogleService-Info.plist | grep -qx "$BUNDLE_ID" || {
+              echo "ERROR: Firebase iOS config must match $BUNDLE_ID."
+              exit 1
+            }
+
+          grep -q "iosBundleId: '$BUNDLE_ID'" \
+            apps/captain/lib/firebase_options.dart || {
+              echo "ERROR: Firebase iOS options must be regenerated for $BUNDLE_ID."
+              exit 1
+            }
+
+          echo "Release configuration verified."
+
       - name: Verify Flutter and bundle identity
         script: |
           set -e
           cd apps/captain
           flutter --version
           flutter pub get
+
       - name: Run Flutter tests
         script: |
           set -e
           cd apps/captain
           flutter test
+
       - name: Initialize keychain
-        script: keychain initialize
-      - name: Fetch signing files
         script: |
           set -e
-          app-store-connect fetch-signing-files "$BUNDLE_ID" --type IOS_APP_STORE --create
-      - name: Add certificates to keychain
-        script: keychain add-certificates
-      - name: Apply signing profiles
-        script: |
-          set -e
-          cd apps/captain
-          xcode-project use-profiles
-      - name: Install CocoaPods
-        script: |
-          set -e
-          cd apps/captain
-          flutter pub get
-          cd ios
-          pod install
-          cd ..
-      - name: Generate unique App Store build number
-        script: |
-          set -e
-          cd apps/captain
-          LATEST=$(app-store-connect get-latest-app-store-build-number "$APP_STORE_APPLE_ID" | tail -n 1)
-          case "$LATEST" in
-            ''|*[!0-9]*) LATEST=0 ;;
-          esac
-          BUILD_NUMBER=$((LATEST + 1))
-          echo "Using build number $BUILD_NUMBER"
-          echo "BUILD_NUMBER=$BUILD_NUMBER" >> "$CM_ENV"
-      - name: Build signed release IPA
-        script: |
-          set -e
-          cd apps/captain
-          flutter build ipa --release \
-            --build-name=2.0.0 \
-            --build-number="$BUILD_NUMBER" \
-            --dart-define=GARAJI_ENV="$GARAJI_ENV" \
-            --dart-define=GARAJI_APP="$GARAJI_APP"
-      - name: Verify signed IPA
-        script: |
-          set -e
-          IPA=$(find apps/captain/build/ios/ipa -name '*.ipa' -print -quit)
-          test -n "$IPA"
-          test -s "$IPA"
-          unzip -t "$IPA" >/dev/null
-          echo "Verified IPA: $IPA"
-    artifacts:
-      - apps/captain/build/ios/ipa/*.ipa
-      - apps/captain/build/ios/archive/Runner.xcarchive
-      - apps/captain/build/ios/ipa/*.dSYM.zip
-    publishing:
-      app_store_connect:
-        auth: integration
-        submit_to_testflight: true
