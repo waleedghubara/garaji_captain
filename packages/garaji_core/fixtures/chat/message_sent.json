@@ -1,0 +1,19 @@
+{
+  "success": true,
+  "data": {
+    "id": 93,
+    "ride_id": 9001,
+    "sender_type": "rider",
+    "sender_id": 501,
+    "text": "قادم الآن",
+    "template_key": "coming_now",
+    "created_at": "2026-09-14T10:18:00+03:00",
+    "read_at": null
+  },
+  "message": "تم الإرسال",
+  "error_code": null,
+  "meta": {
+    "server_time": "2026-09-14T10:18:05+03:00"
+  },
+  "_status": 201
+}

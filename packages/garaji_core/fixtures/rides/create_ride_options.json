@@ -1,0 +1,102 @@
+{
+  "success": true,
+  "data": {
+    "id": 9002,
+    "status": "searching",
+    "mode": "full_car",
+    "seats": 1,
+    "vehicle_type_id": 1,
+    "pickup": {
+      "lat": 33.3152,
+      "lng": 44.3661,
+      "address": "بغداد، الكرادة، شارع أبو نؤاس",
+      "governorate_id": 1
+    },
+    "dropoff": {
+      "lat": 32.616,
+      "lng": 44.024,
+      "address": "كربلاء، شارع الإمام علي",
+      "governorate_id": 6
+    },
+    "from_governorate": {
+      "id": 1,
+      "name_ar": "بغداد"
+    },
+    "to_governorate": {
+      "id": 6,
+      "name_ar": "كربلاء"
+    },
+    "scheduled_at": null,
+    "options": {
+      "round_trip": true,
+      "city_hours": 3,
+      "waiting_hours": 2
+    },
+    "payment_method": "cash",
+    "payment_status": "pending",
+    "price_total": 225000,
+    "price_breakdown": [
+      {
+        "key": "base",
+        "label_ar": "سعر الرحلة",
+        "amount": 100000
+      },
+      {
+        "key": "round_trip",
+        "label_ar": "رحلة العودة",
+        "amount": 80000
+      },
+      {
+        "key": "city_hours",
+        "label_ar": "تنقل داخل المدينة (3 ساعة)",
+        "amount": 45000
+      },
+      {
+        "key": "waiting_hours",
+        "label_ar": "مدة الوقوف (2 ساعة، 2 مجاناً)",
+        "amount": 0
+      }
+    ],
+    "route": {
+      "distance_m": 105000,
+      "duration_s": 5400,
+      "polyline": "_{ijEcgxmGvqIbqI~`Mf|Jf}Q~nKvcZniJ~wXf_GvbS~_Fn|R~mD"
+    },
+    "dispatch_wave": 1,
+    "wave_started_at": "2026-09-14T10:15:30+03:00",
+    "expires_at": "2026-09-14T10:20:30+03:00",
+    "accepted_at": null,
+    "heading_at": null,
+    "arrived_at": null,
+    "onboard_at": null,
+    "started_at": null,
+    "completed_at": null,
+    "cancelled_at": null,
+    "cancelled_by": null,
+    "cancel_reason_id": null,
+    "cancel_note": null,
+    "notes": null,
+    "rider_rating": null,
+    "captain_rating": null,
+    "commission_amount": 5000,
+    "captain": null,
+    "vehicle": null,
+    "captain_trip_id": null,
+    "captain_location": null,
+    "seat_trip": null,
+    "timeline": [
+      {
+        "status": "searching",
+        "at": "2026-09-14T10:15:30+03:00",
+        "actor_type": "rider"
+      }
+    ],
+    "created_at": "2026-09-14T10:15:30+03:00"
+  },
+  "message": "تم إنشاء الرحلة",
+  "error_code": null,
+  "meta": {
+    "server_time": "2026-09-14T10:15:30+03:00"
+  },
+  "_status": 201
+}

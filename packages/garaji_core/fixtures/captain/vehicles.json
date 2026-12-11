@@ -1,0 +1,38 @@
+{
+  "success": true,
+  "data": [
+    {
+      "id": 310,
+      "brand": "تويوتا",
+      "model": "كورولا",
+      "year": 2018,
+      "color": "أبيض",
+      "plate_number": "بغداد 12345",
+      "chassis_number": "JTDBR32E320012345",
+      "vehicle_type_id": 1,
+      "vehicle_type": {
+        "id": 1,
+        "name_ar": "صالون",
+        "seats_count": 4
+      },
+      "seats_count": 4,
+      "status": "approved",
+      "admin_notes": null,
+      "vehicle_image": "https://garaj-baghdad.site/uploads/vehicles/310.jpg",
+      "registration_image": "https://garaj-baghdad.site/uploads/vehicles/310_reg_front.jpg",
+      "registration_images": [
+        "https://garaj-baghdad.site/uploads/vehicles/310_reg_front.jpg",
+        "https://garaj-baghdad.site/uploads/vehicles/310_reg_back.jpg"
+      ],
+      "insurance_image": null,
+      "insurance_expiry": "2027-03-01",
+      "is_active": true,
+      "is_default": true
+    }
+  ],
+  "message": "تم بنجاح",
+  "error_code": null,
+  "meta": {
+    "server_time": "2026-09-14T10:15:30+03:00"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "success": true,
+  "data": [
+    {
+      "id": 11,
+      "text_ar": "الراكب لم يحضر",
+      "for": "captain"
+    },
+    {
+      "id": 12,
+      "text_ar": "عطل في المركبة",
+      "for": "captain"
+    },
+    {
+      "id": 13,
+      "text_ar": "ظرف طارئ",
+      "for": "captain"
+    }
+  ],
+  "message": "تم بنجاح",
+  "error_code": null,
+  "meta": {
+    "server_time": "2026-09-14T10:15:30+03:00"
+  }
+}

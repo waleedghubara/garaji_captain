@@ -1,0 +1,12 @@
+{
+  "success": false,
+  "data": {
+    "reason": "لديك رحلة نشطة"
+  },
+  "message": "لا يمكن حذف الحساب حالياً",
+  "error_code": "ACCOUNT_DELETE_BLOCKED",
+  "meta": {
+    "server_time": "2026-09-14T10:15:30+03:00"
+  },
+  "_status": 409
+}

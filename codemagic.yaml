@@ -1,0 +1,103 @@
+workflows:
+  ios-testflight-garagi-captain:
+    name: Garagi Captain iOS TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 90
+    environment:
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+      groups:
+        - app_store
+      vars:
+        BUNDLE_ID: com.garaji.driverapp
+        XCODE_WORKSPACE: ios/Runner.xcworkspace
+        XCODE_SCHEME: Runner
+        GARAJI_ENV: prod
+        GARAJI_APP: captain
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.garaji.driverapp
+    integrations:
+      app_store_connect: App Apple
+    triggering:
+      events:
+        - push
+      branch_patterns:
+        - pattern: main
+          include: true
+          source: true
+    scripts:
+      - name: Verify required release configuration
+        script: |
+          set -e
+          test -n "${APP_STORE_APPLE_ID:-}" || (echo "APP_STORE_APPLE_ID is required in the app_store environment group" && exit 1)
+          test "$BUNDLE_ID" = "com.garaji.driverapp" || (echo "Unexpected Bundle Identifier: $BUNDLE_ID" && exit 1)
+      - name: Verify Flutter and bundle identity
+        script: |
+          set -e
+          cd apps/captain
+          flutter --version
+          flutter pub get
+      - name: Run Flutter tests
+        script: |
+          set -e
+          cd apps/captain
+          flutter test
+      - name: Initialize keychain
+        script: keychain initialize
+      - name: Fetch signing files
+        script: |
+          set -e
+          app-store-connect fetch-signing-files "$BUNDLE_ID" --type IOS_APP_STORE --create
+      - name: Add certificates to keychain
+        script: keychain add-certificates
+      - name: Apply signing profiles
+        script: |
+          set -e
+          cd apps/captain
+          xcode-project use-profiles
+      - name: Install CocoaPods
+        script: |
+          set -e
+          cd apps/captain
+          flutter pub get
+          cd ios
+          pod install
+          cd ..
+      - name: Generate unique App Store build number
+        script: |
+          set -e
+          cd apps/captain
+          LATEST=$(app-store-connect get-latest-app-store-build-number "$APP_STORE_APPLE_ID" | tail -n 1)
+          case "$LATEST" in
+            ''|*[!0-9]*) LATEST=0 ;;
+          esac
+          BUILD_NUMBER=$((LATEST + 1))
+          echo "Using build number $BUILD_NUMBER"
+          echo "BUILD_NUMBER=$BUILD_NUMBER" >> "$CM_ENV"
+      - name: Build signed release IPA
+        script: |
+          set -e
+          cd apps/captain
+          flutter build ipa --release \
+            --build-name=2.0.0 \
+            --build-number="$BUILD_NUMBER" \
+            --dart-define=GARAJI_ENV="$GARAJI_ENV" \
+            --dart-define=GARAJI_APP="$GARAJI_APP"
+      - name: Verify signed IPA
+        script: |
+          set -e
+          IPA=$(find apps/captain/build/ios/ipa -name '*.ipa' -print -quit)
+          test -n "$IPA"
+          test -s "$IPA"
+          unzip -t "$IPA" >/dev/null
+          echo "Verified IPA: $IPA"
+    artifacts:
+      - apps/captain/build/ios/ipa/*.ipa
+      - apps/captain/build/ios/archive/Runner.xcarchive
+      - apps/captain/build/ios/ipa/*.dSYM.zip
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true

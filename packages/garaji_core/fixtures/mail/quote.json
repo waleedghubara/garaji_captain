@@ -1,0 +1,20 @@
+{
+  "success": true,
+  "data": {
+    "price": 20500,
+    "from_governorate": {
+      "id": 1,
+      "name_ar": "بغداد"
+    },
+    "to_governorate": {
+      "id": 6,
+      "name_ar": "كربلاء"
+    },
+    "distance_km": 105.0
+  },
+  "message": "تم بنجاح",
+  "error_code": null,
+  "meta": {
+    "server_time": "2026-09-14T10:15:30+03:00"
+  }
+}

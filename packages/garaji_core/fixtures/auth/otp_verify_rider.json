@@ -1,0 +1,28 @@
+{
+  "success": true,
+  "data": {
+    "token": "gj_tok_rider_demo",
+    "user_type": "rider",
+    "user": {
+      "id": 501,
+      "phone": "07801234567",
+      "name": "محمد العلي",
+      "email": null,
+      "profile_image": null,
+      "rating": 5.0,
+      "total_rides": 12,
+      "wallet_balance": 75000.0,
+      "profile_complete": true,
+      "is_suspended": false,
+      "suspension_reason": null,
+      "created_at": "2026-02-26T10:15:30+03:00"
+    },
+    "is_new": false,
+    "profile_complete": true
+  },
+  "message": "تم تسجيل الدخول",
+  "error_code": null,
+  "meta": {
+    "server_time": "2026-09-14T10:15:30+03:00"
+  }
+}

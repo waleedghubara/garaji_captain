@@ -1,0 +1,12 @@
+{
+  "success": false,
+  "data": {
+    "trip_id": 7001
+  },
+  "message": "لا يمكن تغيير الوضع أثناء وجود رحلة نشطة",
+  "error_code": "MODE_LOCKED",
+  "meta": {
+    "server_time": "2026-09-14T10:15:30+03:00"
+  },
+  "_status": 409
+}

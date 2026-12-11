@@ -1,0 +1,13 @@
+{
+  "success": false,
+  "data": {
+    "balance": -25000,
+    "debt_limit": 20000
+  },
+  "message": "محفظتك مقفلة بسبب تجاوز حد المديونية",
+  "error_code": "WALLET_LOCKED",
+  "meta": {
+    "server_time": "2026-09-14T10:15:30+03:00"
+  },
+  "_status": 403
+}

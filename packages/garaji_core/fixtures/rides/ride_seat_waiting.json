@@ -1,0 +1,106 @@
+{
+  "success": true,
+  "data": {
+    "id": 9001,
+    "status": "waiting_departure",
+    "mode": "seat",
+    "seats": 2,
+    "vehicle_type_id": 1,
+    "pickup": {
+      "lat": 33.3152,
+      "lng": 44.3661,
+      "address": "بغداد، الكرادة، شارع أبو نؤاس",
+      "governorate_id": 1
+    },
+    "dropoff": {
+      "lat": 32.616,
+      "lng": 44.024,
+      "address": "كربلاء، شارع الإمام علي",
+      "governorate_id": 6
+    },
+    "from_governorate": {
+      "id": 1,
+      "name_ar": "بغداد"
+    },
+    "to_governorate": {
+      "id": 6,
+      "name_ar": "كربلاء"
+    },
+    "scheduled_at": null,
+    "options": {
+      "round_trip": false,
+      "city_hours": 0,
+      "waiting_hours": 0
+    },
+    "payment_method": "cash",
+    "payment_status": "pending",
+    "price_total": 50000,
+    "price_breakdown": [
+      {
+        "key": "base",
+        "label_ar": "مقعد × 2",
+        "amount": 50000
+      }
+    ],
+    "route": {
+      "distance_m": 105000,
+      "duration_s": 5400,
+      "polyline": "_{ijEcgxmGvqIbqI~`Mf|Jf}Q~nKvcZniJ~wXf_GvbS~_Fn|R~mD"
+    },
+    "dispatch_wave": 1,
+    "wave_started_at": "2026-09-14T10:15:30+03:00",
+    "expires_at": null,
+    "accepted_at": "2026-09-14T10:16:00+03:00",
+    "heading_at": null,
+    "arrived_at": null,
+    "onboard_at": null,
+    "started_at": null,
+    "completed_at": null,
+    "cancelled_at": null,
+    "cancelled_by": null,
+    "cancel_reason_id": null,
+    "cancel_note": null,
+    "notes": null,
+    "rider_rating": null,
+    "captain_rating": null,
+    "commission_amount": 2500,
+    "captain": {
+      "id": 42,
+      "name": "أبو علي الجبوري",
+      "phone": "07712345678",
+      "rating": 4.8,
+      "photo": "https://garaj-baghdad.site/uploads/drivers/42.jpg"
+    },
+    "vehicle": {
+      "brand": "تويوتا",
+      "model": "كورولا",
+      "color": "أبيض",
+      "plate": "بغداد 12345"
+    },
+    "captain_trip_id": 7002,
+    "captain_location": null,
+    "seat_trip": {
+      "seats_total": 4,
+      "seats_taken": 2,
+      "status": "open"
+    },
+    "timeline": [
+      {
+        "status": "searching",
+        "at": "2026-09-14T10:15:30+03:00",
+        "actor_type": "rider"
+      },
+      {
+        "status": "waiting_departure",
+        "at": "2026-09-14T10:16:00+03:00",
+        "actor_type": "captain"
+      }
+    ],
+    "created_at": "2026-09-14T10:15:30+03:00"
+  },
+  "message": "تم بنجاح",
+  "error_code": null,
+  "meta": {
+    "server_time": "2026-09-14T10:15:30+03:00"
+  }
+}

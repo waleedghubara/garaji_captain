@@ -1,0 +1,29 @@
+{
+  "success": true,
+  "data": {
+    "id": 42,
+    "phone": "07712345678",
+    "name": "أبو علي الجبوري",
+    "email": null,
+    "status": "approved",
+    "rejection_reason": null,
+    "is_suspended": true,
+    "suspension_reason": "تم إيقاف الحساب مؤقتاً بسبب تعدد الإلغاءات، يرجى التواصل مع الدعم",
+    "wallet_balance": 32500.0,
+    "rating": 4.8,
+    "total_trips": 318,
+    "default_vehicle_id": 310,
+    "profile_image": "https://garaj-baghdad.site/uploads/drivers/42.jpg",
+    "license_image": "https://garaj-baghdad.site/uploads/drivers/42_license.jpg",
+    "id_card_front": "https://garaj-baghdad.site/uploads/drivers/42_id_front.jpg",
+    "id_card_back": "https://garaj-baghdad.site/uploads/drivers/42_id_back.jpg",
+    "national_id": "19900101234",
+    "license_number": "BG-884512",
+    "created_at": "2025-08-10T10:15:30+03:00"
+  },
+  "message": "تم بنجاح",
+  "error_code": null,
+  "meta": {
+    "server_time": "2026-09-14T10:15:30+03:00"
+  }
+}

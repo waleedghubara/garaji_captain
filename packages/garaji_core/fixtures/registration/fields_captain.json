@@ -1,0 +1,64 @@
+{
+  "success": true,
+  "data": [
+    {
+      "key": "national_id",
+      "label": "رقم البطاقة الموحّدة",
+      "hint": null,
+      "type": "number",
+      "required": false,
+      "options": [],
+      "max_length": 50
+    },
+    {
+      "key": "license_number",
+      "label": "رقم إجازة السوق",
+      "hint": null,
+      "type": "alphanumeric",
+      "required": false,
+      "options": [],
+      "max_length": 50
+    },
+    {
+      "key": "profile_image",
+      "label": "الصورة الشخصية",
+      "hint": null,
+      "type": "image",
+      "required": true,
+      "options": [],
+      "max_length": null
+    },
+    {
+      "key": "license_image",
+      "label": "إجازة السوق — الوجه الأمامي",
+      "hint": null,
+      "type": "image",
+      "required": true,
+      "options": [],
+      "max_length": null
+    },
+    {
+      "key": "id_card_front",
+      "label": "البطاقة الموحّدة — الوجه الأمامي",
+      "hint": null,
+      "type": "image",
+      "required": true,
+      "options": [],
+      "max_length": null
+    },
+    {
+      "key": "id_card_back",
+      "label": "البطاقة الموحّدة — الوجه الخلفي",
+      "hint": null,
+      "type": "image",
+      "required": true,
+      "options": [],
+      "max_length": null
+    }
+  ],
+  "message": "تم بنجاح",
+  "error_code": null,
+  "meta": {
+    "server_time": "2026-11-06T12:00:00+03:00"
+  }
+}

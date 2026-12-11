@@ -1,0 +1,10 @@
+{
+  "success": false,
+  "data": null,
+  "message": "تم قبول الطلب من كابتن آخر",
+  "error_code": "ALREADY_TAKEN",
+  "meta": {
+    "server_time": "2026-09-14T10:15:30+03:00"
+  },
+  "_status": 409
+}

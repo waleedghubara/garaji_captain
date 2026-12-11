@@ -1,0 +1,24 @@
+{
+  "success": true,
+  "data": [
+    {
+      "id": 1,
+      "bank_name": "مصرف الرافدين",
+      "account_number": "1234567890",
+      "account_name": "شركة گراجي",
+      "is_active": true
+    },
+    {
+      "id": 2,
+      "bank_name": "مصرف الرشيد",
+      "account_number": "9876543210",
+      "account_name": "شركة گراجي",
+      "is_active": true
+    }
+  ],
+  "message": "تم بنجاح",
+  "error_code": null,
+  "meta": {
+    "server_time": "2026-09-14T10:15:30+03:00"
+  }
+}

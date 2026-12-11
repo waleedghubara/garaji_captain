@@ -1,0 +1,30 @@
+{
+  "success": true,
+  "data": {
+    "captain_id": 42,
+    "mode": "seats",
+    "vehicle_id": 310,
+    "seats_from_governorate_id": 1,
+    "seats_to_governorate_id": 6,
+    "seats_offered": 4,
+    "lat": 33.3152,
+    "lng": 44.3661,
+    "heading": 90.0,
+    "location_updated_at": "2026-09-14T10:15:30+03:00",
+    "mode_changed_at": "2026-09-14T10:10:30+03:00",
+    "current_trip_id": 7002,
+    "account": {
+      "status": "approved",
+      "is_suspended": false,
+      "wallet_balance": 32500.0,
+      "is_wallet_locked": false
+    },
+    "active_trip_id": 7002,
+    "pending_offers": 0
+  },
+  "message": "تم بنجاح",
+  "error_code": null,
+  "meta": {
+    "server_time": "2026-09-14T10:15:30+03:00"
+  }
+}

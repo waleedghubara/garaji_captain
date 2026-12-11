@@ -1,0 +1,28 @@
+{
+  "success": true,
+  "data": {
+    "token": "gj_tok_rider_new",
+    "user_type": "rider",
+    "user": {
+      "id": 777,
+      "phone": "07801234567",
+      "name": "",
+      "email": null,
+      "profile_image": null,
+      "rating": 5.0,
+      "total_rides": 0,
+      "wallet_balance": 0.0,
+      "profile_complete": false,
+      "is_suspended": false,
+      "suspension_reason": null,
+      "created_at": "2026-02-26T10:15:30+03:00"
+    },
+    "is_new": true,
+    "profile_complete": false
+  },
+  "message": "تم تسجيل الدخول",
+  "error_code": null,
+  "meta": {
+    "server_time": "2026-09-14T10:15:30+03:00"
+  }
+}

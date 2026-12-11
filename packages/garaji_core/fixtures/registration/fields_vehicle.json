@@ -1,0 +1,64 @@
+{
+  "success": true,
+  "data": [
+    {
+      "key": "chassis_number",
+      "label": "رقم الشاصي",
+      "hint": null,
+      "type": "alphanumeric",
+      "required": false,
+      "options": [],
+      "max_length": 50
+    },
+    {
+      "key": "vehicle_image",
+      "label": "صورة المركبة",
+      "hint": null,
+      "type": "image",
+      "required": true,
+      "options": [],
+      "max_length": null
+    },
+    {
+      "key": "registration_image_front",
+      "label": "السنوية — الوجه الأمامي",
+      "hint": null,
+      "type": "image",
+      "required": true,
+      "options": [],
+      "max_length": null
+    },
+    {
+      "key": "registration_expiry",
+      "label": "تاريخ انتهاء صلاحية السنوية",
+      "hint": "كما في سنوية المركبة",
+      "type": "date",
+      "required": true,
+      "options": [],
+      "max_length": null
+    },
+    {
+      "key": "registration_image_back",
+      "label": "السنوية — الوجه الخلفي",
+      "hint": null,
+      "type": "image",
+      "required": true,
+      "options": [],
+      "max_length": null
+    },
+    {
+      "key": "authorization_image",
+      "label": "صورة الوكالة أو المكاتبة",
+      "hint": "إن لم تكن المركبة باسمك",
+      "type": "image",
+      "required": false,
+      "options": [],
+      "max_length": null
+    }
+  ],
+  "message": "تم بنجاح",
+  "error_code": null,
+  "meta": {
+    "server_time": "2026-11-06T12:00:00+03:00"
+  }
+}

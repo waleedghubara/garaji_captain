@@ -1,0 +1,24 @@
+{
+  "success": true,
+  "data": [
+    {
+      "name": "كربلاء المقدسة",
+      "address": "كربلاء، مركز المدينة",
+      "lat": 32.616,
+      "lng": 44.024,
+      "governorate_id": 6
+    },
+    {
+      "name": "مرآب كربلاء الموحد",
+      "address": "كربلاء، طريق بغداد",
+      "lat": 32.6301,
+      "lng": 44.0455,
+      "governorate_id": 6
+    }
+  ],
+  "message": "تم بنجاح",
+  "error_code": null,
+  "meta": {
+    "server_time": "2026-09-14T10:15:30+03:00"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "success": true,
+  "data": [
+    {
+      "id": 1,
+      "text_ar": "تأخر الكابتن",
+      "for": "rider"
+    },
+    {
+      "id": 2,
+      "text_ar": "غيّرت رأيي",
+      "for": "rider"
+    },
+    {
+      "id": 3,
+      "text_ar": "وجدت وسيلة أخرى",
+      "for": "rider"
+    }
+  ],
+  "message": "تم بنجاح",
+  "error_code": null,
+  "meta": {
+    "server_time": "2026-09-14T10:15:30+03:00"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "success": true,
+  "data": [
+    {
+      "id": 21,
+      "title": "انضم ككابتن",
+      "image_url": "https://garaj-baghdad.site/uploads/banners/21.jpg",
+      "link_url": null,
+      "display_order": 1
+    }
+  ],
+  "message": "تم بنجاح",
+  "error_code": null,
+  "meta": {
+    "server_time": "2026-09-14T10:15:30+03:00"
+  }
+}

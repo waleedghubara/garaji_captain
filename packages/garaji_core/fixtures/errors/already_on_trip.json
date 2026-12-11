@@ -1,0 +1,10 @@
+{
+  "success": false,
+  "data": null,
+  "message": "لديك رحلة نشطة بالفعل",
+  "error_code": "ALREADY_ON_TRIP",
+  "meta": {
+    "server_time": "2026-09-14T10:15:30+03:00"
+  },
+  "_status": 409
+}

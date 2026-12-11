@@ -1,0 +1,12 @@
+{
+  "success": true,
+  "data": {
+    "amount": 25000,
+    "balance": 57500.0
+  },
+  "message": "تم شحن المحفظة",
+  "error_code": null,
+  "meta": {
+    "server_time": "2026-09-14T10:15:30+03:00"
+  }
+}

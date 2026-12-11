@@ -1,0 +1,35 @@
+{
+  "success": true,
+  "data": {
+    "lat": 33.336,
+    "lng": 44.349,
+    "heading": 145.0,
+    "updated_at": "2026-09-14T10:16:30+03:00",
+    "eta_s": 253,
+    "distance_m": 2806,
+    "trail": [
+      {
+        "lat": 33.3374,
+        "lng": 44.3479
+      },
+      {
+        "lat": 33.3369,
+        "lng": 44.3483
+      },
+      {
+        "lat": 33.3364,
+        "lng": 44.3487
+      },
+      {
+        "lat": 33.336,
+        "lng": 44.349
+      }
+    ],
+    "snapped": true
+  },
+  "message": "تم بنجاح",
+  "error_code": null,
+  "meta": {
+    "server_time": "2026-09-14T10:16:35+03:00"
+  }
+}

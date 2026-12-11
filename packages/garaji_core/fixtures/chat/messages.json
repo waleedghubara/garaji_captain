@@ -1,0 +1,30 @@
+{
+  "success": true,
+  "data": [
+    {
+      "id": 91,
+      "ride_id": 9001,
+      "sender_type": "captain",
+      "sender_id": 42,
+      "text": "أنا في الطريق",
+      "template_key": "on_my_way",
+      "created_at": "2026-09-14T10:16:30+03:00",
+      "read_at": "2026-09-14T10:17:00+03:00"
+    },
+    {
+      "id": 92,
+      "ride_id": 9001,
+      "sender_type": "rider",
+      "sender_id": 501,
+      "text": "أين أنت؟",
+      "template_key": "where_are_you",
+      "created_at": "2026-09-14T10:17:30+03:00",
+      "read_at": null
+    }
+  ],
+  "message": "تم بنجاح",
+  "error_code": null,
+  "meta": {
+    "server_time": "2026-09-14T10:17:35+03:00"
+  }
+}

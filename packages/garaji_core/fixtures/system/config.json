@@ -1,0 +1,167 @@
+{
+  "success": true,
+  "data": {
+    "governorates": [
+      {
+        "id": 1,
+        "name_ar": "بغداد",
+        "name_en": "Baghdad",
+        "center_lat": 33.3152,
+        "center_lng": 44.3661,
+        "is_active": true
+      },
+      {
+        "id": 2,
+        "name_ar": "البصرة",
+        "name_en": "Basra",
+        "center_lat": 30.5085,
+        "center_lng": 47.7835,
+        "is_active": true
+      },
+      {
+        "id": 3,
+        "name_ar": "نينوى",
+        "name_en": "Nineveh",
+        "center_lat": 36.345,
+        "center_lng": 43.145,
+        "is_active": true
+      },
+      {
+        "id": 5,
+        "name_ar": "النجف",
+        "name_en": "Najaf",
+        "center_lat": 31.989,
+        "center_lng": 44.329,
+        "is_active": true
+      },
+      {
+        "id": 6,
+        "name_ar": "كربلاء",
+        "name_en": "Karbala",
+        "center_lat": 32.616,
+        "center_lng": 44.024,
+        "is_active": true
+      },
+      {
+        "id": 7,
+        "name_ar": "بابل",
+        "name_en": "Babil",
+        "center_lat": 32.47,
+        "center_lng": 44.42,
+        "is_active": true
+      }
+    ],
+    "vehicle_types": [
+      {
+        "id": 1,
+        "name_ar": "صالون",
+        "name_en": "Saloon",
+        "seats_count": 4,
+        "icon": "car",
+        "image_url": null,
+        "is_active": true
+      },
+      {
+        "id": 7,
+        "name_ar": "باص صغير",
+        "name_en": "Mini Bus",
+        "seats_count": 11,
+        "icon": "bus",
+        "image_url": null,
+        "is_active": true
+      }
+    ],
+    "map": {
+      "tile_url": "https://dh.garaji.taxi/tiles/styles/basic/{z}/{x}/{y}.png",
+      "attribution": "© OpenStreetMap contributors",
+      "min_zoom": 5,
+      "max_zoom": 18,
+      "iraq_bounds": {
+        "south": 29.05,
+        "west": 38.78,
+        "north": 37.4,
+        "east": 48.6
+      }
+    },
+    "settings": {
+      "support_phone": "07700000000",
+      "support_whatsapp": "9647700000000",
+      "support_email": "support@garaj-baghdad.site",
+      "currency": "IQD",
+      "dispatch.wave_radii_km": "5,15,40,governorate",
+      "dispatch.wave_seconds": 30,
+      "dispatch.total_timeout_seconds": 300,
+      "dispatch.stale_location_seconds": 180,
+      "dispatch.scheduled_broadcast_hours_before": 12,
+      "dispatch.scheduled_expiry_hours_before": 1,
+      "dispatch.overlap_margin_minutes": 60,
+      "pricing.return_trip_percent": 80,
+      "pricing.city_hour_price": {
+        "1": 15000,
+        "7": 25000
+      },
+      "pricing.waiting_free_hours": 2,
+      "pricing.waiting_hour_price": 5000,
+      "pricing.seat_rounding": 250,
+      "quote.ttl_seconds": 600,
+      "wallet.max_debt": 20000,
+      "wallet.min_withdrawal_amount": 50000,
+      "commission.rate": 5,
+      "cancel.rider_limit": 3,
+      "cancel.window_days": 2,
+      "location.idle_interval_seconds": 15,
+      "location.idle_distance_m": 100,
+      "location.trip_interval_seconds": 5,
+      "scheduling.min_lead_minutes": 120,
+      "scheduling.max_days_ahead": 30
+    },
+    "features": {
+      "mail": false,
+      "chat": true,
+      "scheduled": true
+    },
+    "quick_replies": {
+      "rider": [
+        {
+          "key": "where_are_you",
+          "text_ar": "أين أنت؟"
+        },
+        {
+          "key": "wait_minute",
+          "text_ar": "انتظر دقيقة"
+        },
+        {
+          "key": "coming_now",
+          "text_ar": "قادم الآن"
+        },
+        {
+          "key": "call_me",
+          "text_ar": "اتصل بي"
+        }
+      ],
+      "captain": [
+        {
+          "key": "arrived",
+          "text_ar": "وصلت"
+        },
+        {
+          "key": "on_my_way",
+          "text_ar": "أنا في الطريق"
+        },
+        {
+          "key": "wait_minute",
+          "text_ar": "انتظر دقيقة"
+        },
+        {
+          "key": "where_are_you",
+          "text_ar": "أين أنت؟"
+        }
+      ]
+    }
+  },
+  "message": "تم بنجاح",
+  "error_code": null,
+  "meta": {
+    "server_time": "2026-09-14T10:15:30+03:00"
+  }
+}

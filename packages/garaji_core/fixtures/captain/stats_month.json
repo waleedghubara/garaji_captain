@@ -1,0 +1,177 @@
+{
+  "success": true,
+  "data": {
+    "period": "month",
+    "from": "2026-08-15",
+    "to": "2026-09-14",
+    "trips_total": 96,
+    "trips_completed": 90,
+    "trips_cancelled": 6,
+    "earnings_net": 7450000,
+    "commission_total": 392000,
+    "mail_total": 11,
+    "mail_earnings": 160000,
+    "series": [
+      {
+        "date": "2026-08-15",
+        "earnings": 248250,
+        "trips": 3
+      },
+      {
+        "date": "2026-08-16",
+        "earnings": 248250,
+        "trips": 3
+      },
+      {
+        "date": "2026-08-17",
+        "earnings": 331000,
+        "trips": 4
+      },
+      {
+        "date": "2026-08-18",
+        "earnings": 248250,
+        "trips": 3
+      },
+      {
+        "date": "2026-08-19",
+        "earnings": 331000,
+        "trips": 4
+      },
+      {
+        "date": "2026-08-20",
+        "earnings": 248250,
+        "trips": 3
+      },
+      {
+        "date": "2026-08-21",
+        "earnings": 248250,
+        "trips": 3
+      },
+      {
+        "date": "2026-08-22",
+        "earnings": 414000,
+        "trips": 5
+      },
+      {
+        "date": "2026-08-23",
+        "earnings": 248250,
+        "trips": 3
+      },
+      {
+        "date": "2026-08-24",
+        "earnings": 331000,
+        "trips": 4
+      },
+      {
+        "date": "2026-08-25",
+        "earnings": 165500,
+        "trips": 2
+      },
+      {
+        "date": "2026-08-26",
+        "earnings": 331000,
+        "trips": 4
+      },
+      {
+        "date": "2026-08-27",
+        "earnings": 248250,
+        "trips": 3
+      },
+      {
+        "date": "2026-08-28",
+        "earnings": 165500,
+        "trips": 2
+      },
+      {
+        "date": "2026-08-29",
+        "earnings": 248250,
+        "trips": 3
+      },
+      {
+        "date": "2026-08-30",
+        "earnings": 248250,
+        "trips": 3
+      },
+      {
+        "date": "2026-08-31",
+        "earnings": 165500,
+        "trips": 2
+      },
+      {
+        "date": "2026-09-01",
+        "earnings": 331000,
+        "trips": 4
+      },
+      {
+        "date": "2026-09-02",
+        "earnings": 165500,
+        "trips": 2
+      },
+      {
+        "date": "2026-09-03",
+        "earnings": 165500,
+        "trips": 2
+      },
+      {
+        "date": "2026-09-04",
+        "earnings": 165500,
+        "trips": 2
+      },
+      {
+        "date": "2026-09-05",
+        "earnings": 248250,
+        "trips": 3
+      },
+      {
+        "date": "2026-09-06",
+        "earnings": 165500,
+        "trips": 2
+      },
+      {
+        "date": "2026-09-07",
+        "earnings": 165500,
+        "trips": 2
+      },
+      {
+        "date": "2026-09-08",
+        "earnings": 165500,
+        "trips": 2
+      },
+      {
+        "date": "2026-09-09",
+        "earnings": 331000,
+        "trips": 4
+      },
+      {
+        "date": "2026-09-10",
+        "earnings": 331000,
+        "trips": 4
+      },
+      {
+        "date": "2026-09-11",
+        "earnings": 165500,
+        "trips": 2
+      },
+      {
+        "date": "2026-09-12",
+        "earnings": 165500,
+        "trips": 2
+      },
+      {
+        "date": "2026-09-13",
+        "earnings": 248250,
+        "trips": 3
+      },
+      {
+        "date": "2026-09-14",
+        "earnings": 167750,
+        "trips": 2
+      }
+    ]
+  },
+  "message": "تم بنجاح",
+  "error_code": null,
+  "meta": {
+    "server_time": "2026-09-14T10:15:30+03:00"
+  }
+}

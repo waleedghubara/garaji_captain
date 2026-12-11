@@ -1,0 +1,91 @@
+{
+  "success": true,
+  "data": [
+    {
+      "id": 77015,
+      "user_type": "rider",
+      "user_id": 501,
+      "direction": "debit",
+      "amount": 100000,
+      "balance_before": 175000.0,
+      "balance_after": 75000.0,
+      "reason": "ride_hold",
+      "reference_type": "ride",
+      "reference_id": 8997,
+      "status": "completed",
+      "description": "حجز أجرة رحلة #8997",
+      "created_at": "2026-09-14T10:15:30+03:00"
+    },
+    {
+      "id": 77014,
+      "user_type": "rider",
+      "user_id": 501,
+      "direction": "credit",
+      "amount": 100000,
+      "balance_before": 75000.0,
+      "balance_after": 175000.0,
+      "reason": "ride_release",
+      "reference_type": "ride",
+      "reference_id": 8996,
+      "status": "completed",
+      "description": "إعادة أجرة رحلة #8996",
+      "created_at": "2026-09-13T10:17:30+03:00"
+    },
+    {
+      "id": 77013,
+      "user_type": "rider",
+      "user_id": 501,
+      "direction": "debit",
+      "amount": 100000,
+      "balance_before": 175000.0,
+      "balance_after": 75000.0,
+      "reason": "ride_hold",
+      "reference_type": "ride",
+      "reference_id": 8996,
+      "status": "completed",
+      "description": "حجز أجرة رحلة #8996",
+      "created_at": "2026-09-13T10:15:30+03:00"
+    },
+    {
+      "id": 77012,
+      "user_type": "rider",
+      "user_id": 501,
+      "direction": "credit",
+      "amount": 25000,
+      "balance_before": 150000.0,
+      "balance_after": 175000.0,
+      "reason": "recharge_code",
+      "reference_type": "recharge_code",
+      "reference_id": 220,
+      "status": "completed",
+      "description": "شحن بكود",
+      "created_at": "2026-09-12T18:40:00+03:00"
+    },
+    {
+      "id": 77011,
+      "user_type": "rider",
+      "user_id": 501,
+      "direction": "credit",
+      "amount": 150000,
+      "balance_before": 0.0,
+      "balance_after": 150000.0,
+      "reason": "recharge_bank",
+      "reference_type": "recharge_request",
+      "reference_id": 3290,
+      "status": "completed",
+      "description": "شحن بنكي — مصرف الرافدين",
+      "created_at": "2026-09-10T12:05:00+03:00"
+    }
+  ],
+  "message": "تم بنجاح",
+  "error_code": null,
+  "meta": {
+    "server_time": "2026-09-14T10:15:30+03:00",
+    "pagination": {
+      "page": 1,
+      "per_page": 25,
+      "total": 5,
+      "has_more": false
+    }
+  }
+}

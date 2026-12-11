@@ -1,0 +1,16 @@
+{
+  "success": true,
+  "data": {
+    "lat": 33.3155,
+    "lng": 44.3663,
+    "heading": 30.0,
+    "updated_at": "2026-09-14T10:23:30+03:00",
+    "eta_s": 3,
+    "distance_m": 38
+  },
+  "message": "تم بنجاح",
+  "error_code": null,
+  "meta": {
+    "server_time": "2026-09-14T10:23:35+03:00"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "success": true,
+  "data": {
+    "captain_id": 42,
+    "mode": "full_car",
+    "vehicle_id": 310,
+    "seats_from_governorate_id": null,
+    "seats_to_governorate_id": null,
+    "seats_offered": null,
+    "lat": 33.3152,
+    "lng": 44.3661,
+    "heading": 90.0,
+    "location_updated_at": "2026-09-14T10:15:30+03:00",
+    "mode_changed_at": "2026-09-14T10:15:30+03:00",
+    "current_trip_id": null
+  },
+  "message": "أنت متصل الآن",
+  "error_code": null,
+  "meta": {
+    "server_time": "2026-09-14T10:15:30+03:00"
+  }
+}

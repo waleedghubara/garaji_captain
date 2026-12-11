@@ -1,0 +1,20 @@
+{
+  "success": true,
+  "data": {
+    "id": 1202,
+    "category": "trip",
+    "subject": "الكابتن تأخر نصف ساعة",
+    "description": "انتظرت الكابتن أكثر من نصف ساعة في الكاظمية ولم يردّ على الاتصال\n\n[رحلة #8998]",
+    "priority": "medium",
+    "status": "open",
+    "admin_response": null,
+    "created_at": "2026-09-14T10:15:30+03:00",
+    "replies": []
+  },
+  "message": "تم إنشاء التذكرة",
+  "error_code": null,
+  "meta": {
+    "server_time": "2026-09-14T10:15:30+03:00"
+  },
+  "_status": 201
+}

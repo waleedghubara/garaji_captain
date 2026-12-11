@@ -1,0 +1,13 @@
+{
+  "success": true,
+  "data": {
+    "support_phone": "07700000000",
+    "support_whatsapp": "9647700000000",
+    "support_email": "support@garaj-baghdad.site"
+  },
+  "message": "تم بنجاح",
+  "error_code": null,
+  "meta": {
+    "server_time": "2026-09-14T10:15:30+03:00"
+  }
+}

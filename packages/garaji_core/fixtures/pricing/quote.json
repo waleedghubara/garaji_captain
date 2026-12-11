@@ -1,0 +1,82 @@
+{
+  "success": true,
+  "data": {
+    "quote_id": "3f2a9c10-5f4b-4e2a-9c88-7b1d0e6a4c21",
+    "expires_at": "2026-09-14T10:25:30+03:00",
+    "from_governorate": {
+      "id": 1,
+      "name_ar": "بغداد"
+    },
+    "to_governorate": {
+      "id": 6,
+      "name_ar": "كربلاء"
+    },
+    "route": {
+      "distance_m": 105000,
+      "duration_s": 5400,
+      "polyline": "_{ijEcgxmGvqIbqI~`Mf|Jf}Q~nKvcZniJ~wXf_GvbS~_Fn|R~mD"
+    },
+    "classes": [
+      {
+        "vehicle_type_id": 1,
+        "name_ar": "صالون",
+        "seats_count": 4,
+        "icon": "car",
+        "image_url": null,
+        "base_price": 100000,
+        "seat_price": 25000,
+        "options_breakdown": [],
+        "total": 100000,
+        "tiers": [
+          {
+            "tier_id": 1,
+            "name_ar": "توفير",
+            "description_ar": "سيارة اقتصادية بسعر أقل",
+            "price_percent": -10,
+            "base_price": 90000,
+            "seat_price": 22500,
+            "total": 90000,
+            "is_default": true
+          },
+          {
+            "tier_id": 2,
+            "name_ar": "بلاس",
+            "description_ar": "سيارة حديثة ومكيّفة",
+            "price_percent": 15,
+            "base_price": 115000,
+            "seat_price": 28750,
+            "total": 115000,
+            "is_default": false
+          },
+          {
+            "tier_id": 3,
+            "name_ar": "سوبر",
+            "description_ar": "سيارة فخمة حديثة الموديل",
+            "price_percent": 30,
+            "base_price": 130000,
+            "seat_price": 32500,
+            "total": 130000,
+            "is_default": false
+          }
+        ]
+      },
+      {
+        "vehicle_type_id": 7,
+        "name_ar": "باص صغير",
+        "seats_count": 11,
+        "icon": "bus",
+        "image_url": null,
+        "base_price": 175000,
+        "seat_price": 16000,
+        "options_breakdown": [],
+        "total": 175000,
+        "tiers": []
+      }
+    ]
+  },
+  "message": "تم بنجاح",
+  "error_code": null,
+  "meta": {
+    "server_time": "2026-09-14T10:15:30+03:00"
+  }
+}

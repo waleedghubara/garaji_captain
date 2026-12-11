@@ -1,0 +1,15 @@
+{
+  "success": true,
+  "data": {
+    "id": 6,
+    "sender_type": "rider",
+    "message": "شكراً",
+    "created_at": "2026-09-14T10:15:30+03:00"
+  },
+  "message": "تم إرسال الرد",
+  "error_code": null,
+  "meta": {
+    "server_time": "2026-09-14T10:15:30+03:00"
+  },
+  "_status": 201
+}

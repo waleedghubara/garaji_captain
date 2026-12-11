@@ -1,0 +1,13 @@
+{
+  "success": true,
+  "data": {
+    "distance_m": 105000,
+    "duration_s": 5400,
+    "polyline": "_{ijEcgxmGvqIbqI~`Mf|Jf}Q~nKvcZniJ~wXf_GvbS~_Fn|R~mD"
+  },
+  "message": "تم بنجاح",
+  "error_code": null,
+  "meta": {
+    "server_time": "2026-09-14T10:15:30+03:00"
+  }
+}

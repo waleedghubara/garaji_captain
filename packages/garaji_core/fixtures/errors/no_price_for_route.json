@@ -1,0 +1,10 @@
+{
+  "success": false,
+  "data": null,
+  "message": "لا يوجد سعر لهذا المسار حالياً",
+  "error_code": "NO_PRICE_FOR_ROUTE",
+  "meta": {
+    "server_time": "2026-09-14T10:15:30+03:00"
+  },
+  "_status": 422
+}

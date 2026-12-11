@@ -1,0 +1,46 @@
+{
+  "success": true,
+  "data": [
+    {
+      "id": 66012,
+      "user_type": "captain",
+      "user_id": 42,
+      "direction": "debit",
+      "amount": 5000,
+      "balance_before": 37500.0,
+      "balance_after": 32500.0,
+      "reason": "commission_hold",
+      "reference_type": "ride",
+      "reference_id": 9001,
+      "status": "completed",
+      "description": "حجز عمولة رحلة #9001",
+      "created_at": "2026-09-14T10:15:55+03:00"
+    },
+    {
+      "id": 66011,
+      "user_type": "captain",
+      "user_id": 42,
+      "direction": "credit",
+      "amount": 25000,
+      "balance_before": 12500.0,
+      "balance_after": 37500.0,
+      "reason": "recharge_code",
+      "reference_type": "recharge_code",
+      "reference_id": 220,
+      "status": "completed",
+      "description": "شحن بكود",
+      "created_at": "2026-09-13T10:15:30+03:00"
+    }
+  ],
+  "message": "تم بنجاح",
+  "error_code": null,
+  "meta": {
+    "server_time": "2026-09-14T10:15:30+03:00",
+    "pagination": {
+      "page": 1,
+      "per_page": 25,
+      "total": 2,
+      "has_more": false
+    }
+  }
+}

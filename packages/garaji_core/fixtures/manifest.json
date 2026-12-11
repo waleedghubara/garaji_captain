@@ -1,0 +1,256 @@
+{
+  "_comment": "يربط كل عملية في docs/api/openapi.yaml بملف fixture. يولّده tool/gen_fixtures.py ويتحقق منه contract_check.dart.",
+  "routes": {
+    "GET /health": "system/health.json",
+    "GET /config": "system/config.json",
+    "GET /app/version": "system/app_version_ok.json",
+    "POST /auth/otp/send": "auth/otp_send.json",
+    "POST /auth/otp/verify": "auth/otp_verify_rider.json",
+    "POST /auth/captain/login": "auth/captain_login.json",
+    "POST /auth/captain/register": "auth/captain_register.json",
+    "POST /auth/logout": "auth/logout.json",
+    "POST /auth/device": "auth/device_registered.json",
+    "GET /me": "auth/me_rider.json",
+    "PATCH /me": "auth/me_updated.json",
+    "DELETE /me": "auth/account_deleted.json",
+    "GET /geo/governorates": "geo/governorates.json",
+    "GET /geo/resolve": "geo/resolve.json",
+    "GET /geo/reverse": "geo/reverse.json",
+    "GET /geo/search": "geo/search.json",
+    "GET /geo/route": "geo/route.json",
+    "POST /pricing/quote": "pricing/quote.json",
+    "POST /rides": "rides/create_ride.json",
+    "GET /rides": "rides/list_history.json",
+    "GET /rides?status=upcoming": "rides/list_upcoming.json",
+    "GET /rides?status=history&page=2": "rides/list_history_page2.json",
+    "GET /rides/active": "rides/active_scheduled.json",
+    "GET /rides/{id}": "rides/ride_accepted.json",
+    "GET /rides/9011": "rides/upcoming_searching.json",
+    "GET /rides/9012": "rides/upcoming_accepted.json",
+    "GET /rides/9013": "rides/upcoming_scheduled.json",
+    "GET /rides/8998": "rides/history_completed.json",
+    "GET /rides/8999": "rides/history_cancelled.json",
+    "GET /rides/8990": "rides/history_expired.json",
+    "POST /rides/{id}/cancel": "rides/cancel.json",
+    "POST /rides/{id}/rate": "rides/rate.json",
+    "GET /rides/{id}/location": "rides/captain_location.json",
+    "GET /rides/{id}/messages": "chat/messages.json",
+    "POST /rides/{id}/messages": "chat/message_sent.json",
+    "GET /captain/status": "captain/status_full_car.json",
+    "POST /captain/status": "captain/presence_updated.json",
+    "POST /captain/location": "captain/location_ack.json",
+    "GET /captain/offers": "captain/offers.json",
+    "POST /captain/offers/{id}/accept": "captain/offer_accepted.json",
+    "POST /captain/offers/{id}/reject": "captain/offer_rejected.json",
+    "GET /captain/trips/active": "captain/trips_active.json",
+    "GET /captain/trips": "captain/trips_list.json",
+    "GET /captain/trips/{id}": "captain/trip_detail.json",
+    "GET /captain/schedule": "captain/schedule.json",
+    "POST /captain/trips/{id}/depart": "captain/trip_departed.json",
+    "POST /captain/trips/{id}/rides/{ride_id}/status": "captain/trip_ride_status.json",
+    "POST /captain/trips/{id}/start": "captain/trip_started.json",
+    "POST /captain/trips/{id}/complete": "captain/trip_completed.json",
+    "POST /captain/trips/{id}/cancel": "captain/trip_cancelled.json",
+    "POST /captain/trips/{id}/rides/{ride_id}/rate": "captain/rate_rider.json",
+    "GET /registration/fields": "registration/fields_captain.json",
+    "GET /registration/fields?scope=vehicle": "registration/fields_vehicle.json",
+    "GET /captain/vehicles": "captain/vehicles.json",
+    "POST /captain/vehicles": "captain/vehicle_created.json",
+    "GET /captain/vehicles/{id}": "captain/vehicle.json",
+    "PATCH /captain/vehicles/{id}": "captain/vehicle_updated.json",
+    "DELETE /captain/vehicles/{id}": "captain/vehicle_deleted.json",
+    "POST /captain/documents": "captain/document_uploaded.json",
+    "GET /captain/stats": "captain/stats_week.json",
+    "GET /captain/stats?period=day": "captain/stats_day.json",
+    "GET /captain/stats?period=month": "captain/stats_month.json",
+    "GET /wallet": "wallet/wallet_rider.json",
+    "GET /wallet/ledger": "wallet/ledger.json",
+    "POST /wallet/recharge/code": "wallet/redeem_code_rider.json",
+    "GET /wallet/bank-accounts": "wallet/bank_accounts.json",
+    "POST /wallet/recharge/bank": "wallet/bank_recharge_submitted.json",
+    "GET /wallet/recharge/requests": "wallet/recharge_requests.json",
+    "GET /wallet/withdrawals": "wallet/withdrawals.json",
+    "POST /wallet/withdrawals": "wallet/withdrawal_created.json",
+    "GET /notifications": "notifications/list.json",
+    "POST /notifications/{id}/read": "notifications/read.json",
+    "POST /notifications/read-all": "notifications/read.json",
+    "GET /content/banners": "content/banners_rider.json",
+    "GET /content/pages/{slug}": "content/page_terms.json",
+    "GET /content/pages/privacy_policy": "content/page_privacy.json",
+    "GET /content/pages/about_us": "content/page_about.json",
+    "GET /content/cancellation-reasons": "content/cancellation_reasons_rider.json",
+    "GET /content/cancellation-reasons?for=mail_rider": "content/cancellation_reasons_mail_rider.json",
+    "GET /support/settings": "support/settings.json",
+    "GET /support/tickets": "support/tickets.json",
+    "POST /support/tickets": "support/ticket_created.json",
+    "GET /support/tickets/{id}": "support/ticket_detail.json",
+    "GET /support/tickets/1200": "support/ticket_closed.json",
+    "GET /support/tickets/1199": "support/ticket_resolved.json",
+    "POST /support/tickets/{id}/reply": "support/ticket_reply.json",
+    "POST /mail/quote": "mail/quote.json",
+    "POST /mail/requests": "mail/request_created.json",
+    "GET /mail/requests": "mail/requests_rider.json",
+    "GET /mail/requests?role=captain": "mail/requests_captain.json",
+    "GET /mail/requests?role=rider&status=delivered": "mail/requests_empty.json",
+    "GET /mail/requests?role=rider&status=cancelled": "mail/requests_empty.json",
+    "GET /mail/requests/{id}": "mail/request_detail_rider.json",
+    "POST /mail/requests/{id}/cancel": "mail/request_cancelled.json",
+    "GET /mail/available": "mail/available.json",
+    "POST /mail/requests/{id}/accept": "mail/request_accepted.json",
+    "POST /mail/requests/{id}/status": "mail/request_status.json",
+    "POST /mail/requests/{id}/verify": "mail/request_verified.json"
+  },
+  "scenarios": {
+    "captain_pending": {
+      "GET /me": "auth/me_captain_pending.json",
+      "POST /auth/captain/login": "auth/captain_login_pending.json"
+    },
+    "captain_suspended": {
+      "GET /me": "auth/me_captain_suspended.json"
+    },
+    "captain_online": {
+      "GET /me": "auth/me_captain.json",
+      "GET /captain/status": "captain/status_full_car.json",
+      "GET /wallet": "wallet/wallet_captain.json",
+      "GET /wallet/ledger": "wallet/ledger_captain.json",
+      "POST /wallet/recharge/code": "wallet/redeem_code.json"
+    },
+    "captain_seats": {
+      "GET /me": "auth/me_captain.json",
+      "GET /captain/status": "captain/status_seats.json",
+      "GET /captain/trips/active": "captain/trips_active_seat.json",
+      "GET /wallet": "wallet/wallet_captain.json",
+      "GET /wallet/ledger": "wallet/ledger_captain.json",
+      "POST /wallet/recharge/code": "wallet/redeem_code.json"
+    },
+    "wallet_locked": {
+      "GET /wallet": "wallet/wallet_locked.json",
+      "GET /wallet/ledger": "wallet/ledger_captain.json",
+      "POST /wallet/recharge/code": "wallet/redeem_code.json"
+    },
+    "new_rider": {
+      "POST /auth/otp/verify": "auth/otp_verify_new_rider.json"
+    },
+    "force_update": {
+      "GET /app/version": "system/app_version_force.json"
+    },
+    "ride_expired": {
+      "GET /rides/{id}": "rides/ride_expired.json"
+    },
+    "ride_seat": {
+      "GET /rides/{id}": "rides/ride_seat_waiting.json",
+      "POST /rides": "rides/create_ride_seat.json",
+      "POST /pricing/quote": "pricing/quote_seat.json"
+    },
+    "ride_options": {
+      "POST /pricing/quote": "pricing/quote_with_options.json",
+      "POST /rides": "rides/create_ride_options.json"
+    },
+    "ride_scheduled": {
+      "POST /pricing/quote": "pricing/quote_scheduled.json",
+      "POST /rides": "rides/create_ride_scheduled.json",
+      "GET /rides/{id}": "rides/ride_scheduled.json"
+    },
+    "ride_completed": {
+      "GET /rides/{id}": "rides/ride_completed.json"
+    },
+    "outside_service_area": {
+      "GET /geo/reverse": "geo/reverse_outside.json"
+    },
+    "no_active_ride": {
+      "GET /rides/active": "rides/active_empty.json"
+    },
+    "active_ride": {
+      "GET /rides/active": "rides/active_rides.json"
+    },
+    "quote_expired_once": {
+      "POST /rides": "errors/quote_expired.json"
+    },
+    "mail_enabled": {
+      "GET /config": "system/config_mail_enabled.json"
+    },
+    "session_expired": {
+      "GET /rides/active": "errors/unauthenticated.json",
+      "GET /rides/{id}": "errors/unauthenticated.json",
+      "GET /me": "errors/unauthenticated.json"
+    },
+    "ride_cancelled_by_captain": {
+      "GET /rides/{id}": "rides/ride_cancelled_by_captain.json",
+      "POST /rides": "rides/rebooked_create.json",
+      "GET /rides/9002": "rides/rebooked_searching.json"
+    },
+    "ride_cancelled_by_admin": {
+      "GET /rides/{id}": "rides/ride_cancelled_by_admin.json"
+    },
+    "cancel_rejected": {
+      "GET /rides/{id}": "rides/ride_heading.json",
+      "POST /rides/{id}/cancel": "errors/ride_not_cancellable.json"
+    },
+    "rider_suspended": {
+      "GET /me": "auth/me_rider_suspended.json",
+      "POST /rides": "errors/account_suspended.json"
+    },
+    "ride_completed_wallet": {
+      "GET /rides/{id}": "rides/ride_completed_wallet.json"
+    },
+    "already_rated": {
+      "GET /rides/{id}": "rides/ride_completed.json",
+      "POST /rides/{id}/rate": "errors/already_rated.json"
+    },
+    "ride_seat_departed": {
+      "GET /rides/{id}": "rides/ride_seat_departed.json",
+      "GET /rides/{id}/location": "rides/captain_location_seat_departed.json",
+      "POST /rides": "rides/create_ride_seat.json",
+      "POST /pricing/quote": "pricing/quote_seat.json"
+    },
+    "ride_seat_almost_full": {
+      "GET /rides/{id}": "rides/ride_seat_waiting_3of4.json",
+      "POST /rides": "rides/create_ride_seat.json",
+      "POST /pricing/quote": "pricing/quote_seat.json"
+    },
+    "ride_seat_heading": {
+      "GET /rides/{id}": "rides/ride_seat_heading.json",
+      "POST /rides": "rides/create_ride_seat.json",
+      "POST /pricing/quote": "pricing/quote_seat.json",
+      "GET /rides/{id}/location": "rides/captain_location_seat_heading.json"
+    },
+    "ride_arrived": {
+      "GET /rides/{id}": "rides/ride_arrived.json",
+      "GET /rides/{id}/location": "rides/captain_location_arrived.json"
+    },
+    "ride_in_progress": {
+      "GET /rides/{id}": "rides/ride_in_progress.json",
+      "GET /rides/{id}/location": "rides/captain_location_in_progress.json"
+    },
+    "ride_heading_stale": {
+      "GET /rides/{id}": "rides/ride_heading.json",
+      "GET /rides/{id}/location": "rides/captain_location_stale.json"
+    },
+    "chat_closed": {
+      "GET /rides/{id}": "rides/ride_heading.json",
+      "POST /rides/{id}/messages": "errors/chat_closed.json"
+    },
+    "mail_accepted": {
+      "GET /config": "system/config_mail_enabled.json",
+      "GET /mail/requests": "mail/requests_rider_accepted.json",
+      "GET /mail/requests/{id}": "mail/request_detail_rider_accepted.json",
+      "GET /mail/requests?role=rider&status=pending": "mail/requests_empty.json"
+    },
+    "mail_picked_up": {
+      "GET /config": "system/config_mail_enabled.json",
+      "GET /mail/requests": "mail/requests_rider_picked_up.json",
+      "GET /mail/requests/{id}": "mail/request_detail_rider_picked_up.json",
+      "GET /mail/requests?role=rider&status=pending": "mail/requests_empty.json"
+    },
+    "mail_delivered": {
+      "GET /config": "system/config_mail_enabled.json",
+      "GET /mail/requests": "mail/requests_rider_delivered.json",
+      "GET /mail/requests/{id}": "mail/request_detail_rider_delivered.json",
+      "GET /mail/requests?role=rider&status=delivered": "mail/requests_rider_delivered.json",
+      "GET /mail/requests?role=rider&status=pending": "mail/requests_empty.json"
+    },
+    "delete_blocked": {
+      "DELETE /me": "errors/account_delete_blocked.json"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "success": true,
+  "data": {
+    "period": "day",
+    "from": "2026-09-14",
+    "to": "2026-09-14",
+    "trips_total": 3,
+    "trips_completed": 3,
+    "trips_cancelled": 0,
+    "earnings_net": 190000,
+    "commission_total": 10000,
+    "mail_total": 0,
+    "mail_earnings": 0,
+    "series": [
+      {
+        "date": "2026-09-14",
+        "earnings": 190000,
+        "trips": 3
+      }
+    ]
+  },
+  "message": "تم بنجاح",
+  "error_code": null,
+  "meta": {
+    "server_time": "2026-09-14T10:15:30+03:00"
+  }
+}

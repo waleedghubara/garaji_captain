@@ -1,0 +1,13 @@
+{
+  "success": false,
+  "data": {
+    "status": "pending",
+    "rejection_reason": null
+  },
+  "message": "حسابك قيد المراجعة",
+  "error_code": "ACCOUNT_PENDING",
+  "meta": {
+    "server_time": "2026-09-14T10:15:30+03:00"
+  },
+  "_status": 403
+}

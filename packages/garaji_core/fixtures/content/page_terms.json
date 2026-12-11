@@ -1,0 +1,13 @@
+{
+  "success": true,
+  "data": {
+    "slug": "terms_conditions",
+    "title": "الشروط والأحكام",
+    "content_html": "<h2>الشروط والأحكام</h2><p>باستخدامك تطبيق گراجي فإنك توافق على…</p>"
+  },
+  "message": "تم بنجاح",
+  "error_code": null,
+  "meta": {
+    "server_time": "2026-09-14T10:15:30+03:00"
+  }
+}

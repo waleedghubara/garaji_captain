@@ -1,0 +1,45 @@
+{
+  "success": true,
+  "data": [
+    {
+      "id": 1,
+      "text_ar": "تغيير في الخطط",
+      "for": "mail_rider"
+    },
+    {
+      "id": 2,
+      "text_ar": "لم أعد بحاجة لتوصيل البريد",
+      "for": "mail_rider"
+    },
+    {
+      "id": 3,
+      "text_ar": "وجدت بديل أفضل",
+      "for": "mail_rider"
+    },
+    {
+      "id": 4,
+      "text_ar": "خطأ في تفاصيل الطلب",
+      "for": "mail_rider"
+    },
+    {
+      "id": 5,
+      "text_ar": "ظروف طارئة",
+      "for": "mail_rider"
+    },
+    {
+      "id": 11,
+      "text_ar": "تأخير غير متوقع",
+      "for": "mail_rider"
+    },
+    {
+      "id": 13,
+      "text_ar": "عدم توفر الخدمة حالياً",
+      "for": "mail_rider"
+    }
+  ],
+  "message": "تم بنجاح",
+  "error_code": null,
+  "meta": {
+    "server_time": "2026-09-14T10:15:30+03:00"
+  }
+}

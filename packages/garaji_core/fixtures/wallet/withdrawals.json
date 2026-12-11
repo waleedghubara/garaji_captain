@@ -1,0 +1,27 @@
+{
+  "success": true,
+  "data": [
+    {
+      "id": 2201,
+      "amount": 100000,
+      "bank_name": "مصرف الرافدين",
+      "account_number": "1234567890",
+      "account_holder": "أبو علي الجبوري",
+      "status": "pending",
+      "admin_notes": null,
+      "created_at": "2026-09-13T10:15:30+03:00",
+      "processed_at": null
+    }
+  ],
+  "message": "تم بنجاح",
+  "error_code": null,
+  "meta": {
+    "server_time": "2026-09-14T10:15:30+03:00",
+    "pagination": {
+      "page": 1,
+      "per_page": 25,
+      "total": 1,
+      "has_more": false
+    }
+  }
+}

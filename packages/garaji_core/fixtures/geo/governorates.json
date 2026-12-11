@@ -1,0 +1,58 @@
+{
+  "success": true,
+  "data": [
+    {
+      "id": 1,
+      "name_ar": "بغداد",
+      "name_en": "Baghdad",
+      "center_lat": 33.3152,
+      "center_lng": 44.3661,
+      "is_active": true
+    },
+    {
+      "id": 2,
+      "name_ar": "البصرة",
+      "name_en": "Basra",
+      "center_lat": 30.5085,
+      "center_lng": 47.7835,
+      "is_active": true
+    },
+    {
+      "id": 3,
+      "name_ar": "نينوى",
+      "name_en": "Nineveh",
+      "center_lat": 36.345,
+      "center_lng": 43.145,
+      "is_active": true
+    },
+    {
+      "id": 5,
+      "name_ar": "النجف",
+      "name_en": "Najaf",
+      "center_lat": 31.989,
+      "center_lng": 44.329,
+      "is_active": true
+    },
+    {
+      "id": 6,
+      "name_ar": "كربلاء",
+      "name_en": "Karbala",
+      "center_lat": 32.616,
+      "center_lng": 44.024,
+      "is_active": true
+    },
+    {
+      "id": 7,
+      "name_ar": "بابل",
+      "name_en": "Babil",
+      "center_lat": 32.47,
+      "center_lng": 44.42,
+      "is_active": true
+    }
+  ],
+  "message": "تم بنجاح",
+  "error_code": null,
+  "meta": {
+    "server_time": "2026-09-14T10:15:30+03:00"
+  }
+}

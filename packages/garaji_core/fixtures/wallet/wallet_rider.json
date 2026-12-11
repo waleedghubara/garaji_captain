@@ -1,0 +1,16 @@
+{
+  "success": true,
+  "data": {
+    "balance": 75000.0,
+    "currency": "IQD",
+    "pending_withdrawals": 0.0,
+    "debt_limit": 0.0,
+    "is_locked": false,
+    "min_withdrawal_amount": null
+  },
+  "message": "تم بنجاح",
+  "error_code": null,
+  "meta": {
+    "server_time": "2026-09-14T10:15:30+03:00"
+  }
+}

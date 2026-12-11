@@ -1,0 +1,10 @@
+{
+  "success": false,
+  "data": null,
+  "message": "تعذّر إرسال رمز التحقق، حاول مجدداً",
+  "error_code": "OTP_DELIVERY_FAILED",
+  "meta": {
+    "server_time": "2026-09-14T10:15:30+03:00"
+  },
+  "_status": 502
+}

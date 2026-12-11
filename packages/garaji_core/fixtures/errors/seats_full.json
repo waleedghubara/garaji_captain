@@ -1,0 +1,10 @@
+{
+  "success": false,
+  "data": null,
+  "message": "المقاعد مكتملة",
+  "error_code": "SEATS_FULL",
+  "meta": {
+    "server_time": "2026-09-14T10:15:30+03:00"
+  },
+  "_status": 409
+}

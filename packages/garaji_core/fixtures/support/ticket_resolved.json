@@ -1,0 +1,26 @@
+{
+  "success": true,
+  "data": {
+    "id": 1199,
+    "category": "app",
+    "subject": "التطبيق يتوقّف عند الدفع",
+    "description": "عند الضغط على «تأكيد الطلب» يُغلق التطبيق",
+    "priority": "medium",
+    "status": "resolved",
+    "admin_response": null,
+    "created_at": "2026-09-08T16:40:00+03:00",
+    "replies": [
+      {
+        "id": 2,
+        "sender_type": "admin",
+        "message": "أصلحناه في التحديث 2.0.1 — حدّث التطبيق وأخبرنا إن تكرّر.",
+        "created_at": "2026-09-09T09:30:00+03:00"
+      }
+    ]
+  },
+  "message": "تم بنجاح",
+  "error_code": null,
+  "meta": {
+    "server_time": "2026-09-14T10:15:30+03:00"
+  }
+}
