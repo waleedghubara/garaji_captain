@@ -10,14 +10,14 @@ workflows:
       groups:
         - app_store
       vars:
-        BUNDLE_ID: com.garaji.driverapp
+        BUNDLE_ID: com.waleedghubara.garaji.driver
         XCODE_WORKSPACE: ios/Runner.xcworkspace
         XCODE_SCHEME: Runner
         GARAJI_ENV: prod
         GARAJI_APP: captain
       ios_signing:
         distribution_type: app_store
-        bundle_identifier: com.garaji.driverapp
+        bundle_identifier: com.waleedghubara.garaji.driver
     integrations:
       app_store_connect: App Apple
     triggering:
@@ -32,7 +32,10 @@ workflows:
         script: |
           set -e
           test -n "${APP_STORE_APPLE_ID:-}" || (echo "APP_STORE_APPLE_ID is required in the app_store environment group" && exit 1)
-          test "$BUNDLE_ID" = "com.garaji.driverapp" || (echo "Unexpected Bundle Identifier: $BUNDLE_ID" && exit 1)
+          test "$BUNDLE_ID" = "com.waleedghubara.garaji.driver" || (echo "Unexpected Bundle Identifier: $BUNDLE_ID" && exit 1)
+          grep -q "PRODUCT_BUNDLE_IDENTIFIER = $BUNDLE_ID;" apps/captain/ios/Runner.xcodeproj/project.pbxproj || (echo "Xcode project Bundle Identifier does not match $BUNDLE_ID" && exit 1)
+          /usr/libexec/PlistBuddy -c "Print :BUNDLE_ID" apps/captain/ios/Runner/GoogleService-Info.plist | grep -qx "$BUNDLE_ID" || (echo "Firebase iOS config must be regenerated for $BUNDLE_ID before release" && exit 1)
+          grep -q "iosBundleId: '$BUNDLE_ID'" apps/captain/lib/firebase_options.dart || (echo "Firebase iOS options must be regenerated for $BUNDLE_ID before release" && exit 1)
       - name: Verify Flutter and bundle identity
         script: |
           set -e

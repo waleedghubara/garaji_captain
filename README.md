@@ -34,7 +34,8 @@ flutter build ipa --release \
 
 ## الإعدادات
 
-- **Bundle ID:** `com.garaji.driverapp`
+- **Bundle ID:** `com.waleedghubara.garaji.driver`
+- **Firebase:** register this Bundle ID as an iOS app in Firebase and replace `ios/Runner/GoogleService-Info.plist` and the iOS options in `lib/firebase_options.dart` before release.
 - **الإصدار:** `2.0.0+19` (من `pubspec.yaml`). لكل رفع جديد زيدوا رقم البناء: `--build-number=20`
 - **التوقيع:** اختاروا الـ Team مالتكم من Xcode → Runner → Signing & Capabilities
 - **Capabilities المطلوبة** (موجودة مسبقاً بالملفات):
