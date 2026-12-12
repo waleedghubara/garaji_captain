@@ -2,7 +2,7 @@ class GarajiStrings {
   const GarajiStrings._();
 
   static const String appNameRider = 'گراجي';
-  static const String appNameCaptain = 'Garagi Captain';
+  static const String appNameCaptain = 'كابتن گراجي';
   static const String retry = 'إعادة المحاولة';
   static const String cancel = 'إلغاء';
   static const String confirm = 'تأكيد';

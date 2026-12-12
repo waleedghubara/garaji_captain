@@ -43,7 +43,7 @@ class _CaptainAppState extends ConsumerState<CaptainApp> {
       builder: (context) => PushBootstrap(
         child: OfferRingtoneController(
           child: GarajiApp(
-            title: 'Garagi Captain',
+            title: 'كابتن گراجي',
             routerConfig: router,
             theme: GarajiTheme.captain(),
             darkTheme: GarajiTheme.captain(brightness: Brightness.dark),

@@ -66,9 +66,7 @@ class ExternalMaps {
         });
         if (opened ?? false) return true;
       } on PlatformException {
-        // Fall through to launch an external map URL.
       } on MissingPluginException {
-        // Fall through to launch an external map URL.
       }
     }
 

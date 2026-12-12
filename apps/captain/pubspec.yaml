@@ -1,5 +1,5 @@
 name: garaji_captain
-description: Garagi Captain — Captain app for ride and trip management.
+description: كابتن گراجي — تطبيق الكابتن (استقبال الطلبات وإدارة الرحلات).
 publish_to: none
 version: 2.0.0+19
 

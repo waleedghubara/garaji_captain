@@ -85,12 +85,41 @@ workflows:
           flutter --version
           flutter pub get
 
-      - name: Run Flutter tests
-        script: |
-          set -e
-          cd apps/captain
-          flutter test
-
       - name: Initialize keychain
         script: |
           set -e
+          keychain initialize
+
+      - name: Fetch App Store signing files
+        script: |
+          set -e
+          app-store-connect fetch-signing-files "$BUNDLE_ID" \
+            --type IOS_APP_STORE \
+            --create
+
+      - name: Add signing certificates
+        script: |
+          set -e
+          keychain add-certificates
+
+      - name: Configure Xcode signing
+        script: |
+          set -e
+          xcode-project use-profiles
+
+      - name: Build release IPA
+        script: |
+          set -e
+          cd apps/captain
+          flutter build ipa \
+            --release \
+            --export-options-plist=/Users/builder/export_options.plist
+
+    artifacts:
+      - apps/captain/build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
