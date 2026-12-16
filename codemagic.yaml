@@ -107,13 +107,60 @@ workflows:
           set -e
           xcode-project use-profiles
 
-      - name: Build release IPA
+      - name: Build and verify release IPA version
         script: |
           set -e
           cd apps/captain
+
+          PUBSPEC_VERSION="$(sed -n 's/^version:[[:space:]]*//p' pubspec.yaml)"
+          APP_BUILD_NAME="${PUBSPEC_VERSION%%+*}"
+          APP_BUILD_NUMBER="${PUBSPEC_VERSION##*+}"
+
+          case "$APP_BUILD_NUMBER" in
+            ''|*[!0-9]*)
+              echo "ERROR: Invalid build number in pubspec.yaml: $PUBSPEC_VERSION"
+              exit 1
+              ;;
+          esac
+
+          test "$APP_BUILD_NUMBER" -ge 20 || {
+            echo "ERROR: iOS build number must be at least 20, got $APP_BUILD_NUMBER."
+            exit 1
+          }
+
           flutter build ipa \
             --release \
+            --build-name="$APP_BUILD_NAME" \
+            --build-number="$APP_BUILD_NUMBER" \
             --export-options-plist=/Users/builder/export_options.plist
+
+          IPA_PATH="$(find build/ios/ipa -maxdepth 1 -type f -name '*.ipa' -print -quit)"
+          test -n "$IPA_PATH" || {
+            echo "ERROR: Flutter did not produce an IPA."
+            exit 1
+          }
+
+          APP_INFO_PATH="$(unzip -Z1 "$IPA_PATH" | grep -E '^Payload/[^/]+\.app/Info\.plist$' | head -n 1)"
+          test -n "$APP_INFO_PATH" || {
+            echo "ERROR: Could not find the app Info.plist inside $IPA_PATH."
+            exit 1
+          }
+
+          IPA_BUILD_NUMBER="$(unzip -p "$IPA_PATH" "$APP_INFO_PATH" \
+            | /usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' /dev/stdin)"
+          test "$IPA_BUILD_NUMBER" = "$APP_BUILD_NUMBER" || {
+            echo "ERROR: IPA CFBundleVersion ($IPA_BUILD_NUMBER) does not match pubspec build number ($APP_BUILD_NUMBER)."
+            exit 1
+          }
+
+          IPA_BUILD_NAME="$(unzip -p "$IPA_PATH" "$APP_INFO_PATH" \
+            | /usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' /dev/stdin)"
+          test "$IPA_BUILD_NAME" = "$APP_BUILD_NAME" || {
+            echo "ERROR: IPA CFBundleShortVersionString ($IPA_BUILD_NAME) does not match pubspec version ($APP_BUILD_NAME)."
+            exit 1
+          }
+
+          echo "Verified IPA CFBundleShortVersionString=$IPA_BUILD_NAME CFBundleVersion=$IPA_BUILD_NUMBER"
 
     artifacts:
       - apps/captain/build/ios/ipa/*.ipa

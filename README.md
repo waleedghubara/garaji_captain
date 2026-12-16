@@ -35,7 +35,7 @@ flutter build ipa --release \
 ## الإعدادات
 
 - **Bundle ID:** `com.waleedghubara.garaji.driver`
-- **الإصدار:** `2.0.0+19` (من `pubspec.yaml`). لكل رفع جديد زيدوا رقم البناء: `--build-number=20`
+- **الإصدار:** `2.0.0+20` (من `pubspec.yaml`). لكل رفع جديد زيدوا رقم البناء: `--build-number=21`
 - **التوقيع:** اختاروا الـ Team مالتكم من Xcode → Runner → Signing & Capabilities
 - **Capabilities المطلوبة** (موجودة مسبقاً بالملفات):
   - Push Notifications
