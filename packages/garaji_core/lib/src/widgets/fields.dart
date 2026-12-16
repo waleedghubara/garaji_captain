@@ -32,12 +32,13 @@ class PhoneField extends StatelessWidget {
       keyboardType: TextInputType.phone,
       textDirection: TextDirection.ltr,
       textAlign: TextAlign.left,
-      maxLength: 11,
+      maxLength: 10,
       autofillHints: const [AutofillHints.telephoneNumber],
       inputFormatters: [
         TextInputFormatter.withFunction((oldValue, newValue) {
-          final text = ArabicDigits.toWestern(newValue.text)
+          var text = ArabicDigits.toWestern(newValue.text)
               .replaceAll(RegExp(r'[^0-9]'), '');
+          if (text.startsWith('0')) text = text.substring(1);
           return TextEditingValue(
             text: text,
             selection: TextSelection.collapsed(offset: text.length),

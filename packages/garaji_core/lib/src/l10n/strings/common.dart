@@ -26,7 +26,7 @@ class GarajiStrings {
   static const String loginRequired =
       'يجب تسجيل الدخول أولاً لمتابعة هذه الخدمة.';
   static const String phoneLabel = 'رقم الهاتف';
-  static const String phoneHint = '07XXXXXXXXX';
+  static const String phoneHint = '7XXXXXXXXX';
   static const String phoneInvalid = 'رقم الهاتف غير صالح';
   static const String otpTitle = 'رمز التحقق';
   static const String otpSentTo = 'أرسلنا رمزاً إلى';
