@@ -9,6 +9,7 @@ workflows:
         - ios-signing
       vars:
         BUNDLE_ID: com.waleedghubara.garaji.driver
+        MIN_IOS_BUILD_NUMBER: "21"
         XCODE_WORKSPACE: apps/captain/ios/Runner.xcworkspace
         XCODE_SCHEME: Runner
         GARAJI_ENV: prod
@@ -107,6 +108,40 @@ workflows:
           set -e
           xcode-project use-profiles
 
+      - name: Determine next iOS build number
+        script: |
+          set -e
+
+          LATEST_BUILD="$(
+            app-store-connect get-latest-app-store-build-number "$BUNDLE_ID"
+          )"
+
+          case "$LATEST_BUILD" in
+            ''|*[!0-9]*)
+              echo "ERROR: Could not determine a numeric App Store build number. Received: $LATEST_BUILD"
+              exit 1
+              ;;
+          esac
+
+          MIN_BUILD="${MIN_IOS_BUILD_NUMBER:-21}"
+          if [[ "$MIN_BUILD" =~ ^[0-9]+$ ]]; then
+            :
+          else
+            echo "ERROR: Invalid MIN_IOS_BUILD_NUMBER: $MIN_BUILD"
+            exit 1
+          fi
+
+          if [[ "$LATEST_BUILD" -ge "$MIN_BUILD" ]]; then
+            NEW_BUILD=$((LATEST_BUILD + 1))
+          else
+            NEW_BUILD="$MIN_BUILD"
+          fi
+
+          echo "Latest App Store build: $LATEST_BUILD"
+          echo "Minimum iOS build: $MIN_BUILD"
+          echo "Next iOS build: $NEW_BUILD"
+          echo "NEW_BUILD=$NEW_BUILD" >> "$CM_ENV"
+
       - name: Build and verify release IPA version
         script: |
           set -e
@@ -114,24 +149,16 @@ workflows:
 
           PUBSPEC_VERSION="$(sed -n 's/^version:[[:space:]]*//p' pubspec.yaml)"
           APP_BUILD_NAME="${PUBSPEC_VERSION%%+*}"
-          APP_BUILD_NUMBER="${PUBSPEC_VERSION##*+}"
 
-          case "$APP_BUILD_NUMBER" in
-            ''|*[!0-9]*)
-              echo "ERROR: Invalid build number in pubspec.yaml: $PUBSPEC_VERSION"
-              exit 1
-              ;;
-          esac
-
-          test "$APP_BUILD_NUMBER" -ge 20 || {
-            echo "ERROR: iOS build number must be at least 20, got $APP_BUILD_NUMBER."
+          test "$NEW_BUILD" -ge 21 || {
+            echo "ERROR: iOS build number must be at least 21, got $NEW_BUILD."
             exit 1
           }
 
           flutter build ipa \
             --release \
             --build-name="$APP_BUILD_NAME" \
-            --build-number="$APP_BUILD_NUMBER" \
+            --build-number="$NEW_BUILD" \
             --export-options-plist=/Users/builder/export_options.plist
 
           IPA_PATH="$(find build/ios/ipa -maxdepth 1 -type f -name '*.ipa' -print -quit)"
@@ -148,8 +175,8 @@ workflows:
 
           IPA_BUILD_NUMBER="$(unzip -p "$IPA_PATH" "$APP_INFO_PATH" \
             | /usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' /dev/stdin)"
-          test "$IPA_BUILD_NUMBER" = "$APP_BUILD_NUMBER" || {
-            echo "ERROR: IPA CFBundleVersion ($IPA_BUILD_NUMBER) does not match pubspec build number ($APP_BUILD_NUMBER)."
+          test "$IPA_BUILD_NUMBER" = "$NEW_BUILD" || {
+            echo "ERROR: IPA CFBundleVersion ($IPA_BUILD_NUMBER) does not match calculated build number ($NEW_BUILD)."
             exit 1
           }
 
