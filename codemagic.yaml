@@ -9,6 +9,7 @@ workflows:
         - ios-signing
       vars:
         BUNDLE_ID: com.waleedghubara.garaji.driver
+        APP_STORE_APP_ID: "6846113224"
         MIN_IOS_BUILD_NUMBER: "21"
         XCODE_WORKSPACE: apps/captain/ios/Runner.xcworkspace
         XCODE_SCHEME: Runner
