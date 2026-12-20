@@ -1,3 +1,4 @@
+
 workflows:
   ios-testflight-garagi-captain:
     name: Garaji Captain iOS TestFlight
@@ -46,6 +47,11 @@ workflows:
 
           test "$BUNDLE_ID" = "com.waleedghubara.garaji.driver" || {
             echo "ERROR: Unexpected Bundle Identifier: $BUNDLE_ID"
+            exit 1
+          }
+
+          test "$APP_STORE_APP_ID" = "6846113224" || {
+            echo "ERROR: Unexpected App Store App ID: $APP_STORE_APP_ID"
             exit 1
           }
 
@@ -114,7 +120,7 @@ workflows:
           set -e
 
           LATEST_BUILD="$(
-            app-store-connect get-latest-app-store-build-number "$BUNDLE_ID"
+            app-store-connect get-latest-app-store-build-number "$APP_STORE_APP_ID"
           )"
 
           case "$LATEST_BUILD" in
@@ -125,6 +131,7 @@ workflows:
           esac
 
           MIN_BUILD="${MIN_IOS_BUILD_NUMBER:-21}"
+
           if [[ "$MIN_BUILD" =~ ^[0-9]+$ ]]; then
             :
           else
@@ -138,9 +145,11 @@ workflows:
             NEW_BUILD="$MIN_BUILD"
           fi
 
+          echo "Apple App ID: $APP_STORE_APP_ID"
           echo "Latest App Store build: $LATEST_BUILD"
           echo "Minimum iOS build: $MIN_BUILD"
           echo "Next iOS build: $NEW_BUILD"
+
           echo "NEW_BUILD=$NEW_BUILD" >> "$CM_ENV"
 
       - name: Build and verify release IPA version
@@ -176,6 +185,7 @@ workflows:
 
           IPA_BUILD_NUMBER="$(unzip -p "$IPA_PATH" "$APP_INFO_PATH" \
             | /usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' /dev/stdin)"
+
           test "$IPA_BUILD_NUMBER" = "$NEW_BUILD" || {
             echo "ERROR: IPA CFBundleVersion ($IPA_BUILD_NUMBER) does not match calculated build number ($NEW_BUILD)."
             exit 1
@@ -183,6 +193,7 @@ workflows:
 
           IPA_BUILD_NAME="$(unzip -p "$IPA_PATH" "$APP_INFO_PATH" \
             | /usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' /dev/stdin)"
+
           test "$IPA_BUILD_NAME" = "$APP_BUILD_NAME" || {
             echo "ERROR: IPA CFBundleShortVersionString ($IPA_BUILD_NAME) does not match pubspec version ($APP_BUILD_NAME)."
             exit 1
